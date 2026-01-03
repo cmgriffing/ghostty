@@ -1391,6 +1391,9 @@ pub fn Renderer(comptime GraphicsAPI: type) type {
                 self.reinitialize_shaders = false;
                 self.shaders.deinit(self.alloc);
                 try self.initShaders();
+
+                // Reset frame counter to prevent accumulated animation state
+                self.uniforms.frame = 0;
             }
 
             // Our shaders should not be defunct at this point.
